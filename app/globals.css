@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #eef8f5;
+  --color-ink: #032e32;
+  --color-muted: #5b7478;
+  --color-surface: rgba(255, 255, 255, 0.8);
+  --color-surface-alt: #eff4f4;
+  --color-border: rgba(7, 52, 60, 0.13);
+  --color-brand: #0f766e;
+  --color-brand-strong: #0a5f59;
+  --color-brand-soft: #d7f2ee;
+  --color-brand-ink: #0b4a45;
+  --color-accent: #f97316;
+  --color-danger: #b42318;
+  --font-heading: "Trebuchet MS", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font-body: "Trebuchet MS", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(15, 118, 110, 0.12), transparent 38%),
+    radial-gradient(circle at 84% 4%, rgba(249, 115, 22, 0.1), transparent 30%),
+    linear-gradient(150deg, #ecf8f4 0%, #f8fbff 47%, #fff8ef 100%);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass-surface {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 30px 55px -44px rgba(0, 42, 48, 0.42);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.metric-value {
+  margin-top: 0.45rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: float-in 360ms ease-out both;
+}
+
+@media (max-width: 768px) {
+  body {
+    background:
+      radial-gradient(circle at 15% 7%, rgba(15, 118, 110, 0.15), transparent 36%),
+      radial-gradient(circle at 82% 3%, rgba(249, 115, 22, 0.12), transparent 28%),
+      linear-gradient(165deg, #edf7f3 0%, #f9fcff 50%, #fffaf2 100%);
+  }
 }
